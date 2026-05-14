@@ -1,0 +1,139 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>소방 장비 QR 관리 시스템</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 입력 카드 -->
+    <div class="form-card">
+
+      <div class="badge">
+        FIRE EQUIPMENT QR SYSTEM
+      </div>
+
+      <h1>장비 이력 관리용 QR 생성기</h1>
+
+      <div class="form-grid">
+
+        <div class="input-group">
+          <label>장비명</label>
+
+          <input
+            type="text"
+            id="equipmentName"
+            placeholder="예: 공기호흡기"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>장비번호</label>
+
+          <input
+            type="text"
+            id="equipmentNumber"
+            placeholder="예: SCBA-2026-001"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>내용연수</label>
+
+          <input
+            type="text"
+            id="lifespan"
+            placeholder="예: 10년"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>입력일자</label>
+
+          <input
+            type="date"
+            id="createdDate"
+          />
+        </div>
+
+      </div>
+
+      <div class="input-group full">
+        <label>간단한 메모</label>
+
+        <textarea
+          id="memo"
+          placeholder="점검 상태 및 특이사항 입력"
+        ></textarea>
+      </div>
+
+      <button id="generateBtn">
+        QR 생성 및 등록
+      </button>
+
+    </div>
+
+
+    <!-- 등록 목록 -->
+    <div class="table-card">
+
+      <div class="table-title">
+        등록 장비 목록
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>QR</th>
+              <th>장비명</th>
+              <th>장비번호</th>
+              <th>내용연수</th>
+              <th>입력일자</th>
+              <th>메모</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- QR 확대 모달 -->
+  <div class="modal hidden" id="modal">
+
+    <div class="modal-content">
+
+      <span class="close-btn" id="closeBtn">
+        ×
+      </span>
+
+      <img id="modalImage" src="" alt="QR Code">
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
